@@ -49,6 +49,7 @@ async function main() {
     sectionOrderList: () => renderers.sectionOrderList(cfg),
     componentSubTokenList: () => renderers.componentSubTokenList(cfg),
     recommendedTokens: () => renderers.recommendedTokens(cfg),
+    typeDefinitions: () => renderers.typeDefinitions(cfg),
   };
 
   const generated = await compileMdx(source, scope);
