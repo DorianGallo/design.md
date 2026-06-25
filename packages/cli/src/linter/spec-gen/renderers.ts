@@ -123,8 +123,11 @@ export function recommendedTokens(config: SpecConfig): string {
 }
 
 /** Primitive type definitions (Color, Dimension, etc.) for the schema section. */
-export function typeDefinitions(config: SpecConfig): string {
-  return Object.entries(config.PRIMITIVE_TYPES).map(([name, def]: [string, TypeDef]) => {
+export function typeDefinitions(config: SpecConfig, typeName?: string): string {
+  const entries = typeName
+    ? Object.entries(config.PRIMITIVE_TYPES).filter(([n]) => n === typeName)
+    : Object.entries(config.PRIMITIVE_TYPES);
+  return entries.map(([name, def]: [string, TypeDef]) => {
     let block = `**${name}**: ${def.description}`;
     if (def.formats?.length) {
       block += '\n\n' + def.formats.map((f: string) => `- ${f}`).join('\n');

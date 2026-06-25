@@ -68,6 +68,7 @@ describe('spec-config loader', () => {
       'typography_properties: [{name: x, type: y}]',
       'component_sub_tokens: [{name: x, type: y}]',
       'color_roles: [primary]',
+      'types: {Color: {description: x}}',
       'recommended_tokens: {a: [b]}',
       'examples:',
       '  colors: {a: "#000"}',

@@ -73,7 +73,7 @@ describe('compileMdx', () => {
       sectionOrderList: () => renderers.sectionOrderList(cfg),
       componentSubTokenList: () => renderers.componentSubTokenList(cfg),
       recommendedTokens: () => renderers.recommendedTokens(cfg),
-      typeDefinitions: () => renderers.typeDefinitions(cfg),
+      typeDefinitions: (typeName?: string) => renderers.typeDefinitions(cfg, typeName),
     };
 
     const result = await compileMdx(source, scope);

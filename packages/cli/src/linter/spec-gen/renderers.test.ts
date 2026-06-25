@@ -57,4 +57,19 @@ describe('typeDefinitions', () => {
     expect(result).toContain('internally converted to sRGB');
     expect(result).toContain('recommended default');
   });
+
+  it('filters to a single type when typeName is provided', () => {
+    const colorOnly = typeDefinitions(SPEC_CONFIG, 'Color');
+    expect(colorOnly).toContain('**Color**');
+    expect(colorOnly).not.toContain('**Dimension**');
+
+    const dimensionOnly = typeDefinitions(SPEC_CONFIG, 'Dimension');
+    expect(dimensionOnly).toContain('**Dimension**');
+    expect(dimensionOnly).not.toContain('**Color**');
+  });
+
+  it('returns empty string for unknown typeName', () => {
+    const result = typeDefinitions(SPEC_CONFIG, 'NonExistent');
+    expect(result).toBe('');
+  });
 });
