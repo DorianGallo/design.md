@@ -29,6 +29,7 @@ import {
   resolveAlias,
   VALID_TYPOGRAPHY_PROPS,
   VALID_COMPONENT_SUB_TOKENS,
+  PRIMITIVE_TYPES,
 } from './spec-config.js';
 
 // ── Loader robustness ─────────────────────────────────────────────────
@@ -204,5 +205,28 @@ describe('spec-config derived constants', () => {
     for (const [alias, canonical] of Object.entries(SECTION_ALIASES)) {
       expect(CANONICAL_ORDER).toContain(canonical);
     }
+  });
+});
+
+// ── PRIMITIVE_TYPES ───────────────────────────────────────────────────
+
+describe('spec-config PRIMITIVE_TYPES', () => {
+  it('contains Color and Dimension entries', () => {
+    expect(PRIMITIVE_TYPES).toHaveProperty('Color');
+    expect(PRIMITIVE_TYPES).toHaveProperty('Dimension');
+  });
+
+  it('every type has a non-empty description', () => {
+    for (const [, def] of Object.entries(PRIMITIVE_TYPES)) {
+      expect(def.description.length).toBeGreaterThan(0);
+    }
+  });
+
+  it('Color has at least one format entry', () => {
+    expect(PRIMITIVE_TYPES['Color']!.formats?.length).toBeGreaterThan(0);
+  });
+
+  it('Dimension has no formats list (units come from STANDARD_UNITS)', () => {
+    expect(PRIMITIVE_TYPES['Dimension']!.formats).toBeUndefined();
   });
 });
