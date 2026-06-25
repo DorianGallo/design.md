@@ -36,8 +36,10 @@ export async function readInput(filePath: string): Promise<string> {
       message: error instanceof Error ? error.message : String(error),
       path: filePath,
     }));
-    process.exitCode = 2;
-    throw error; // bubbles up, but process will exit with code 2 if uncaught
+    // Exit immediately with a dedicated I/O exit code. Throwing here instead
+    // would let the CLI framework print a second, stack-trace error on top of
+    // the JSON above and override the exit code with 1.
+    process.exit(2);
   }
 }
 
