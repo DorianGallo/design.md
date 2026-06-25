@@ -38,6 +38,12 @@ const PropertyDefSchema = z.object({
   description: z.string().optional(),
 });
 
+const TypeDefSchema = z.object({
+  description: z.string(),
+  formats: z.array(z.string()).optional(),
+  note: z.string().optional(),
+});
+
 const ConfigSchema = z.object({
   version: z.string(),
   limits: z.object({
@@ -52,6 +58,7 @@ const ConfigSchema = z.object({
   typography_properties: z.array(PropertyDefSchema).min(1),
   component_sub_tokens: z.array(PropertyDefSchema).min(1),
   color_roles: z.array(z.string()).min(1),
+  types: z.record(z.string(), TypeDefSchema),
   recommended_tokens: z.record(z.string(), z.array(z.string())),
   examples: z.object({
     colors: z.record(z.string(), z.string()),
@@ -112,6 +119,15 @@ export interface ComponentSubTokenDef {
   description?: string | undefined;
 }
 
+export interface TypeDef {
+  /** Human-readable description of the type. */
+  description: string;
+  /** List of accepted format strings, rendered as bullets. */
+  formats?: readonly string[];
+  /** Follow-up note rendered as a separate paragraph. May contain \n\n for multiple paragraphs. */
+  note?: string;
+}
+
 // ── Constant exports ─────────────────────────────────────────────────
 // These are eagerly initialized from the lazy singleton on first import.
 // The singleton cache ensures the YAML file is read exactly once.
@@ -143,6 +159,9 @@ export const RECOMMENDED_TOKENS = config.recommended_tokens;
 
 /** Canonical examples that appear in the generated spec document. */
 export const EXAMPLES = config.examples;
+
+/** Primitive type definitions (Color, Dimension, etc.) for the spec document. */
+export const PRIMITIVE_TYPES: Record<string, TypeDef> = config.types;
 
 // ── Derived constants ─────────────────────────────────────────────────
 
@@ -181,6 +200,7 @@ export interface SpecConfig {
   CORE_COLOR_ROLES: typeof CORE_COLOR_ROLES;
   RECOMMENDED_TOKENS: typeof RECOMMENDED_TOKENS;
   EXAMPLES: typeof EXAMPLES;
+  PRIMITIVE_TYPES: typeof PRIMITIVE_TYPES;
 }
 
 /** Build a SpecConfig from the module's exports. */
@@ -195,4 +215,5 @@ export const SPEC_CONFIG: SpecConfig = {
   CORE_COLOR_ROLES,
   RECOMMENDED_TOKENS,
   EXAMPLES,
+  PRIMITIVE_TYPES,
 };
